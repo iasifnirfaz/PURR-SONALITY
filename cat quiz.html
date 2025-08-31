@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Purr-sonality Quiz! 😸🍫</title>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        /* === COLORS & FONTS (Easy to change!) === */
+        :root {
+            --primary-color: #8E24AA; /* A cheerful purple */
+            --secondary-color: #FFC107; /* A bright, playful yellow */
+            --background-start: #FFEBEE; /* Light pink */
+            --background-end: #E0F2F7; /* Light blue */
+            --text-color: #333;
+            --accent-color: #F48FB1; /* A sweet pink */
+            --font-display: 'Pacifico', cursive; /* For titles */
+            --font-body: 'Lato', sans-serif; /* For general text */
+        }
+
+        /* === GENERAL STYLES === */
+        body {
+            font-family: var(--font-body);
+            background: linear-gradient(135deg, var(--background-start) 0%, var(--background-end) 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            color: var(--text-color);
+            text-align: center;
+            padding: 20px;
+            box-sizing: border-box;
+            overflow-x: hidden; /* Prevent horizontal scroll */
+        }
+
+        .container {
+            background: #fff;
+            padding: 30px;
+            border-radius: 25px;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+            max-width: 550px;
+            width: 100%;
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+            position: relative;
+            animation: fadeIn 1s ease-out;
+            border: 3px solid var(--primary-color); /* Playful border */
+        }
+
+        .container:hover {
+            transform: translateY(-8px) rotateZ(1deg); /* Slight playful tilt */
+            box-shadow: 0 18px 35px rgba(0,0,0,0.2);
+        }
+
+        h1, h2 {
+            font-family: var(--font-display);
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            font-size: 2.5em;
+        }
+
+        h2 {
+            font-size: 1.8em;
+        }
+
+        /* === BUTTON STYLES === */
+        .cta-button, .option-button {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.2em;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+            margin-top: 20px;
+            font-family: var(--font-body);
+            font-weight: 700;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .cta-button {
+            animation: bounce 2s infinite; /* Start button bounces */
+        }
+
+        .cta-button:hover, .option-button:hover {
+            background-color: var(--secondary-color); /* Yellow on hover */
+            color: var(--primary-color);
+            transform: scale(1.05);
+            box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+        }
+
+        .cta-button:active, .option-button:active {
+            transform: scale(0.98);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .options-container {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 25px;
+        }
+
+        .option-button {
+            background: var(--accent-color); /* Pink for options */
+            color: white;
+            border: 2px solid var(--primary-color);
+            font-size: 1.1em;
+            padding: 12px 20px;
+            text-align: left;
+            border-radius: 15px;
+        }
+
+        /* === GIF & MESSAGE STYLES === */
+        .gif-message {
+            margin-top: 25px;
+            min-height: 180px; /* Keep space for GIFs */
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .gif-message img {
+            max-width: 90%;
+            max-height: 150px; /* Limit GIF height */
+            height: auto;
+            border-radius: 15px;
+            border: 3px solid var(--secondary-color);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            animation: popIn 0.5s ease-out;
+        }
+
+        /* === RESULT SECTION STYLES === */
+        #final-result h2 {
+            font-size: 2.2em;
+            margin-bottom: 15px;
+            color: var(--primary-color);
+        }
+
+        #final-result p {
+            font-size: 1.1em;
+            line-height: 1.6;
+            margin-bottom: 10px;
+        }
+
+        #final-result .joke {
+            font-style: italic;
+            color: #666;
+            margin-top: 20px;
+            font-size: 1em;
+        }
+        
+        /* === UTILITY CLASSES === */
+        .hidden {
+            display: none;
+        }
+
+        /* === ANIMATIONS === */
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-12px); }
+            60% { transform: translateY(-6px); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes popIn {
+            from { opacity: 0; transform: scale(0.8); }
+            to { opacity: 1; transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div id="landing-section">
+        <h1>Which Adorable Cat Are You? 😸🍫</h1>
+        <p>Hey there! Ready to find out your true purr-sonality?</p>
+        <p>It's your birthday month (July!) so let's celebrate with some fun and furry wisdom from Tiruchirappalli! ✨</p>
+        <button id="start-btn" class="cta-button">Start Purr-Quiz!</button>
+    </div>
+
+    <div id="quiz-section" class="hidden">
+        <div class="question-container">
+            <h2 id="question-text"></h2>
+            <div id="options-container" class="options-container"></div>
+        </div>
+        <div class="gif-message" id="reaction-container"></div>
+    </div>
+
+    <div id="result-section" class="hidden">
+        <div id="final-result">
+            <h2 id="result-name"></h2>
+            <img id="result-gif" src="" alt="Cat GIF" style="max-width: 100%; border-radius: 15px;">
+            <p id="result-description"></p>
+            <p id="result-joke" class="joke"></p>
+        </div>
+    </div>
+</div>
+
+<script>
+    // === CONFIGURATION START ===
+    // IMPORTANT: Customize your quiz here!
+    // You can add more questions, change options, update GIFs, and modify results.
+
+    const quizData = [
+        {
+            question: "Are you more of a sleepy cat or a playful kitten?",
+            options: [
+                { text: "Sleepy cat (nap expert 😴)", value: "sleepy" },
+                { text: "Playful kitten (chasing lasers! 😂)", value: "playful" }
+            ],
+            reactionGifs: {
+                "sleepy": "https://media.giphy.com/media/l4EpfI3rWjG5zF0Yw/giphy.gif", // Cat yawning
+                "playful": "https://media.giphy.com/media/VzQnS2sYvM4xMhR28X/giphy.gif" // Cat playing with string
+            }
+        },
+        {
+            question: "Which snack makes your tail wag (figuratively, of course!)?",
+            options: [
+                { text: "Tuna (classic indulgence 🐟)", value: "tuna" },
+                { text: "Chocolate (a sweet, sweet dream 🍫)", value: "chocolate" },
+                { text: "Cheese (a little fancy bite 🧀)", value: "cheese" },
+                { text: "Other (you're unique! ✨)", value: "other" }
+            ],
+            reactionGifs: {
+                "tuna": "https://media.giphy.com/media/kvrR5kUvH5Jz50L53I/giphy.gif", // Cat wanting food
+                "chocolate": "https://media.giphy.com/media/QXPq7e0r0P5mX3Jb0i/giphy.gif", // Cat enjoying something (use as chocolate reaction)
+                "cheese": "https://media.giphy.com/media/3ornjQM7D3yE7u2g4M/giphy.gif", // Cat sniffing curiously
+                "other": "https://media.giphy.com/media/L2g0k3TfUjQjF6Fq/giphy.gif" // Curious cat
+            }
+        },
+        {
+            question: "Where would a comfy cat most likely find you hanging out?",
+            options: [
+                { text: "On the couch (binge-watching my favorite show)", value: "couch" },
+                { text: "At my desk (deep in thought, maybe coding! 💻)", value: "desk" },
+                { text: "In the garden (enjoying some sunshine and nature 🌳)", value: "garden" },
+                { text: "On the bed (under the covers, cozy as can be 🛌)", value: "bed" }
+            ],
+            reactionGifs: {
+                "couch": "https://media.giphy.com/media/zXbQ2Yd1YtE9j1Q5Kk/giphy.gif", // Relaxed cat on couch
+                "desk": "https://media.giphy.com/media/xT39CTU4fE3vU6e8x2/giphy.gif", // Cat on keyboard/desk
+                "garden": "https://media.giphy.com/media/fX8B9t1h2v0fP14rSj/giphy.gif", // Cat playing outside
+                "bed": "https://media.giphy.com/media/qNqjA6vW0r9NlY1bX1/giphy.gif" // Cozy cat in bed
+            }
+        }
+    ];
+
+    // Define the final cat personalities.
+    // The logic below determines which result is shown based on collected answers.
+    const results = {
+        chocolate_persian: {
+            name: "The Chocolate Persian 👑🍫",
+            gif: "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExMjUyNmNmOWUyMjcwN2Y3ZGU0MmJmOWJkYzI3OWYxMTQ1NjY1YWRmZCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/kvrR5kUvH5Jz50L53I/giphy.gif", // Elegant Persian cat gif
+            description: "You are truly magnificent! Elegant, sweet, and a lover of all things comfy (especially naps and delicious chocolates). You bring warmth and charm wherever you go, much like a beautiful Persian cat. A real treasure!",
+            joke: "Save this for when I meet you! Maybe with a real chocolate... for me! 😉"
+        },
+        playful_tabby: {
+            name: "The Playful Tabby 🐾✨",
+            gif: "https://media.giphy.com/media/3o7bu3h7b5Tnj8kEpi/giphy.gif", // Playful tabby cat
+            description: "Energetic, curious, and always ready for fun! You love exploring new ideas and bringing a spark of joy to every moment. Life is your playground!",
+            joke: "Warning: May spontaneously pounce on interesting new software features!"
+        },
+        wise_siamese: {
+            name: "The Wise Siamese 🧐🐈‍⬛",
+            gif: "https://media.giphy.com/media/5wFS6a1Vt70R2/giphy.gif", // Intelligent-looking Siamese cat
+            description: "You possess a keen intellect and a thoughtful nature. Observant and always processing, you appreciate depth and quiet contemplation, sometimes from a cozy desk spot.",
+            joke: "Solving complex algorithms is just your way of 'staring intently at a wall'."
+        },
+        cozy_ragdoll: {
+            name: "The Cozy Ragdoll ☁️💖",
+            gif: "https://media.giphy.com/media/rDcbX7u2x7yG4/giphy.gif", // Very relaxed, floppy ragdoll
+            description: "Comfort is your kingdom! You're gentle, affectionate, and find ultimate happiness in soft places and serene moments. A true master of relaxation.",
+            joke: "Your ideal day involves maximum snuggle-to-activity ratio."
+        }
+    };
+    // === CONFIGURATION END ===
+
+
+    // === JAVASCRIPT LOGIC (No need to edit below unless you're feeling adventurous!) ===
+
+    const startBtn = document.getElementById('start-btn');
+    const landingSection = document.getElementById('landing-section');
+    const quizSection = document.getElementById('quiz-section');
+    const resultSection = document.getElementById('result-section');
+    const questionText = document.getElementById('question-text');
+    const optionsContainer = document.getElementById('options-container');
+    const reactionContainer = document.getElementById('reaction-container');
+    const resultName = document.getElementById('result-name');
+    const resultGif = document.getElementById('result-gif');
+    const resultDescription = document.getElementById('result-description');
+    const resultJoke = document.getElementById('result-joke');
+
+    let currentQuestionIndex = 0;
+    let userAnswers = []; // Stores the 'value' of selected options
+
+    // Event listener for the "Start Quiz" button
+    startBtn.addEventListener('click', () => {
+        landingSection.classList.add('hidden');
+        quizSection.classList.remove('hidden');
+        showQuestion();
+    });
+
+    // Function to display the current question and its options
+    function showQuestion() {
+        const currentQuestion = quizData[currentQuestionIndex];
+        questionText.textContent = currentQuestion.question;
+        optionsContainer.innerHTML = ''; // Clear previous options
+        reactionContainer.innerHTML = ''; // Clear previous reactions
+
+        currentQuestion.options.forEach(option => {
+            const button = document.createElement('button');
+            button.textContent = option.text;
+            button.classList.add('option-button');
+            button.addEventListener('click', () => selectAnswer(option.value));
+            optionsContainer.appendChild(button);
+        });
+    }
+
+    // Function to handle an option selection
+    function selectAnswer(answerValue) {
+        userAnswers.push(answerValue); // Save the chosen answer
+        const currentQuestion = quizData[currentQuestionIndex];
+
+        // Display the reaction GIF corresponding to the selected answer
+        const reactionGifUrl = currentQuestion.reactionGifs[answerValue];
+        reactionContainer.innerHTML = `<img src="${reactionGifUrl}" alt="Cat reaction GIF">`;
+
+        // Advance to the next question or show results after a short delay
+        setTimeout(() => {
+            currentQuestionIndex++;
+            if (currentQuestionIndex < quizData.length) {
+                showQuestion();
+            } else {
+                showResult();
+            }
+        }, 1500); // GIF visible for 1.5 seconds
+    }
+
+    // Function to determine and display the final result
+    function showResult() {
+        quizSection.classList.add('hidden');
+        resultSection.classList.remove('hidden');
+
+        // Logic to determine the final cat personality based on answers
+        let finalResultKey;
+
+        // Priority 1: "The Chocolate Persian" for specific choices
+        if (userAnswers.includes('chocolate') && userAnswers.includes('desk')) {
+            finalResultKey = 'chocolate_persian';
+        } 
+        // Priority 2: "The Wise Siamese" if they like working at a desk (software engineer hint!)
+        else if (userAnswers.includes('desk')) {
+            finalResultKey = 'wise_siamese';
+        }
+        // Priority 3: "The Cozy Ragdoll" if they prefer being sleepy or on the bed
+        else if (userAnswers.includes('sleepy') || userAnswers.includes('bed')) {
+            finalResultKey = 'cozy_ragdoll';
+        }
+        // Default: "The Playful Tabby"
+        else {
+            finalResultKey = 'playful_tabby';
+        }
+
+        const finalResult = results[finalResultKey];
+
+        resultName.textContent = finalResult.name;
+        resultGif.src = finalResult.gif;
+        resultDescription.textContent = finalResult.description;
+        resultJoke.textContent = finalResult.joke;
+    }
+</script>
+
+</body>
+</html>
